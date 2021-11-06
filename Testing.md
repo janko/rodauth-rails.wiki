@@ -1,3 +1,5 @@
+## System tests
+
 System (browser) tests for Rodauth actions could look something like this:
 
 ```rb
@@ -59,6 +61,8 @@ class AuthenticationTest < ActionDispatch::SystemTestCase
 end
 ```
 
+## Request tests
+
 While request tests in JSON API mode with JWT tokens could look something like
 this:
 
@@ -112,6 +116,8 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 end
 ```
+
+## Emails
 
 If you're delivering emails in the background, make sure to set Active Job
 queue adapter to `:test` or `:inline`:
