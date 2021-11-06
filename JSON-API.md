@@ -55,5 +55,5 @@ end
 ```
 
 [json]: http://rodauth.jeremyevans.net/rdoc/files/doc/json_rdoc.html
-[jwt] https://rodauth.jeremyevans.net/rdoc/files/doc/jwt_rdoc.html
+[jwt]: https://rodauth.jeremyevans.net/rdoc/files/doc/jwt_rdoc.html
 [JWT gem]: https://github.com/jwt/ruby-jwt
