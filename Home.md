@@ -1,3 +1,4 @@
 * [[JSON API]]
-* [[Testing]]
 * [[OmniAuth]]
+* [[Testing]]
+* [[Custom Extensions]]
