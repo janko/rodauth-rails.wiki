@@ -2,3 +2,4 @@
 * [[OmniAuth]]
 * [[Testing]]
 * [[Custom Extensions]]
+* [[Account Types]]
