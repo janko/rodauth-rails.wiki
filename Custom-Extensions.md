@@ -29,3 +29,5 @@ class RodauthApp < Rodauth::Rails::App
   end
 end
 ```
+
+[simple_ldap_authenticator]: https://github.com/jeremyevans/simple_ldap_authenticator
