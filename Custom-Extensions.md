@@ -6,7 +6,7 @@ Here is an example of an LDAP authentication extension that uses the
 [simple_ldap_authenticator] gem.
 
 ```rb
-# app/lib/rodauth_ldap.rb
+# app/misc/rodauth_ldap.rb
 module RodauthLdap
   def require_bcrypt?
     false
@@ -18,15 +18,10 @@ module RodauthLdap
 end
 ```
 ```rb
-# app/lib/rodauth_app.rb
-class RodauthApp < Rodauth::Rails::App
-  configure do
-    # ...
-    auth_class_eval do
-      include RodauthLdap
-    end
-    # ...
-  end
+# app/misc/rodauth_main.rb
+class RodauthMain < Rodauth::Rails::Auth
+  include RodauthLdap
+  # ...
 end
 ```
 
