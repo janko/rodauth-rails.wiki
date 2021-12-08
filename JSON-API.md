@@ -2,8 +2,8 @@ To make Rodauth endpoints accessible via JSON API, enable the [`json`][json]
 feature:
 
 ```rb
-# app/lib/rodauth_app.rb
-class RodauthApp < Rodauth::Rails::App
+# app/misc/rodauth_main.rb
+class RodauthMain < Rodauth::Rails::Auth
   configure do
     # ...
     enable :json
@@ -22,8 +22,8 @@ stateless token-based authentication via the `Authorization` header, enable the
 $ bundle add jwt
 ```
 ```rb
-# app/lib/rodauth_app.rb
-class RodauthApp < Rodauth::Rails::App
+# app/misc/rodauth_main.rb
+class RodauthMain < Rodauth::Rails::Auth
   configure do
     # ...
     enable :jwt
