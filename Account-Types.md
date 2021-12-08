@@ -25,9 +25,9 @@ Rodauth retrieves accounts you could filter only those belonging to the current
 configuration:
 
 ```rb
-# app/lib/rodauth_app.rb
-class RodauthApp < Rodauth::Rails::App
-  configure(:admin) do
+# app/misc/rodauth_admin.rb
+class RodauthAdmin < Rodauth::Rails::Auth
+  configure do
     # ...
     after_create_account do
       db[:account_types].insert(account_id: account_id, type: "admin")
