@@ -9,7 +9,7 @@ $ rails generate migration create_account_types
 # db/migrate/*_create_account_types.rb
 class CreateAccountTypes < ActiveRecord::Migration
   def change
-    create_table :account_types do |t|
+    create_table :account_types, id: false do |t|
       t.references :account, foreign_key: { on_delete: :cascade }, null: false
       t.string :type, null: false
     end
