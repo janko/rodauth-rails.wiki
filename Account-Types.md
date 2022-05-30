@@ -9,7 +9,7 @@ $ rails generate migration create_account_types
 # db/migrate/*_create_account_types.rb
 class CreateAccountTypes < ActiveRecord::Migration
   def change
-    create_table :account_types, id: false do |t|
+    create_table :account_types do |t|
       t.references :account, foreign_key: { on_delete: :cascade }, null: false
       t.string :type, null: false
     end
@@ -34,7 +34,7 @@ class RodauthAdmin < Rodauth::Rails::Auth
     end
     auth_class_eval do
       def account_ds(*)
-        super.join(:account_types, account_id: :id).where(type: "admin")
+        super.where(id: db[:account_types].where(type: "admin").select(:account_id))
       end
     end
     # ...
