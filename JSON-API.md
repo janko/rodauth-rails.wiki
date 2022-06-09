@@ -1,3 +1,5 @@
+## JSON (cookie-based)
+
 To make Rodauth endpoints accessible via JSON API, enable the [`json`][json]
 feature:
 
@@ -13,9 +15,26 @@ class RodauthMain < Rodauth::Rails::Auth
 end
 ```
 
-This will store account session data into the Rails session. If you rather want
-stateless token-based authentication via the `Authorization` header, enable the
-[`jwt`][jwt] feature (which builds on top of the `json` feature) and add the
+This will store account session data into the Rails session. If you're using
+Rails in API-only mode, make sure to enable session store in Rails configuration:
+
+```rb
+# config/application.rb
+module MyApp
+  class Application < Rails::Application
+    # ...
+    config.session_store :cookie_store, key: '_your_app_api_session'
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use config.session_store, config.session_options
+    # ...
+  end
+end
+```
+
+## JWT (token-based)
+
+If you rather want stateless token-based authentication via the `Authorization` header,
+enable the [`jwt`][jwt] feature (which builds on top of the `json` feature) and add the
 [JWT gem] to the Gemfile:
 
 ```sh
