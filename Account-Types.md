@@ -34,7 +34,9 @@ class RodauthAdmin < Rodauth::Rails::Auth
     end
     auth_class_eval do
       def account_ds(*)
-        super.where(id: db[:account_types].where(type: "admin").select_map(:account_id))
+        super.where(
+          id: db[:account_roles].where(role: "admin").select_map(:account_id)
+        )
       end
     end
     # ...
