@@ -44,7 +44,7 @@ end
 ```
 ```rb
 # app/models/account_identity.rb
-class AcccountIdentity < ApplicationRecord
+class AccountIdentity < ApplicationRecord
   belongs_to :account
 end
 ```
