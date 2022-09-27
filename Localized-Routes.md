@@ -79,7 +79,7 @@ end
 The added static `/auth` prefix is not required, it was just included in the example to show how it would be incorporated. You'll probably want to pair this with the [rodauth-i18n](https://github.com/janko/rodauth-i18n) gem:
 
 ```sh
-bundle add rodauth-i18n
+$ bundle add rodauth-i18n
 ```
 ```rb
 # app/misc/rodauth_main.rb
