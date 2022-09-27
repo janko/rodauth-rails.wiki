@@ -1,6 +1,7 @@
 * [[JSON API]]
 * [[OmniAuth]]
 * [[Testing]]
+* [[Localized Routes]]
 * [[Custom Extensions]]
 * [[Account Types]]
 * [[Custom Mailer Worker]]
