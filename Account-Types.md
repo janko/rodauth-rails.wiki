@@ -40,7 +40,7 @@ class RodauthBase < Rodauth::Rails::Auth
 
     account_from_login do |login|
       account = super(login)
-      account if account[:type] == account_type
+      account if account && account[:type] == account_type
     end
   end
 
@@ -51,7 +51,8 @@ class RodauthBase < Rodauth::Rails::Auth
   end
 
   def account_type
-    self.class.configuration_name&.to_s || "main"
+    auth_class = internal_request? ? self.class.superclass : self.class
+    auth_class.configuration_name&.to_s || "main"
   end
 end
 ```
@@ -78,7 +79,7 @@ end
 
 ## Dedicated tables
 
-If you want a secondary Rodauth configuration to use their own database tables, you'll need to manually create them, and then specify the name of each table:
+If you want a secondary Rodauth configuration to use its own database tables, you'll need to create them manually, and then specify the name of each table:
 
 ```rb
 class RodauthAdmin < Rodauth::Rails::Auth
