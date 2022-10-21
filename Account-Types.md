@@ -37,22 +37,16 @@ class RodauthBase < Rodauth::Rails::Auth
   configure do
     # ...
     before_create_account { account[:type] = account_type }
-
-    account_from_login do |login|
-      account = super(login)
-      account if account && account[:type] == account_type
-    end
   end
 
   private
 
-  def account_ds(*)
+  def account_table_ds
     super.where(type: account_type)
   end
 
   def account_type
-    auth_class = internal_request? ? self.class.superclass : self.class
-    auth_class.configuration_name&.to_s || "main"
+    self.class.configuration_name&.to_s || "main"
   end
 end
 ```
