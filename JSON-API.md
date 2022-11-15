@@ -77,7 +77,9 @@ end
 
 When using JSON API mode with `only_json?` set to `true`, only POST endpoints are available (GET endpoints are disabled). This means that following email links (account verification, password reset, login change etc.) will not automatically work if the URL points to the backend API.
 
-The emails links need to point to a frontend app, which should then make a POST request to the backend using the token from the URL, hitting the Rodauth endpoint. URL options for background emails can be modified through `config.action_mailer.default_url_options`, and those should point to the frontend app. If you're implementing account verification, on the frontend you might make a backend request like this:
+The emails links need to point to a frontend app, which should then make a POST request to the backend using the token from the URL, hitting the Rodauth endpoint. URL options for background emails can be modified through `config.action_mailer.default_url_options`, and those should point to the frontend app.
+
+If you're implementing account verification, on the frontend you might make a backend request like this:
 
 ```http
 POST /verify-account
