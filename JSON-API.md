@@ -73,6 +73,26 @@ class ApplicationController < ActionController::Base
 end
 ```
 
+## Email links
+
+When using JSON API mode with `only_json?` set to `true`, only POST endpoints are available (GET endpoints are disabled). This means that following email links (account verification, password reset, login change etc.) will not automatically work if the URL points to the backend API.
+
+The emails links need to point to a frontend app, which should then make a POST request to the backend using the token from the URL, hitting the Rodauth endpoint. URL options for background emails can be modified through `config.action_mailer.default_url_options`, and those should point to the frontend app. If you're implementing account verification, on the frontend you might make a backend request like this:
+
+```http
+POST /verify-account
+Content-Type: application/json
+
+{ "key": "81_nG-P3iYpWc3Y4-A74J821ssYHctlOhChUCPfsDh96Q4" }
+```
+```http
+200 OK
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50X2lkIjo4MiwiYXV0a...
+
+{ "success": "Your account has been verified" }
+```
+
 [json]: http://rodauth.jeremyevans.net/rdoc/files/doc/json_rdoc.html
 [jwt]: https://rodauth.jeremyevans.net/rdoc/files/doc/jwt_rdoc.html
 [JWT gem]: https://github.com/jwt/ruby-jwt
