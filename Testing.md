@@ -61,7 +61,7 @@ class AuthenticationTest < ActionDispatch::SystemTestCase
 end
 ```
 
-## Request tests
+## Request tests (ActionDispatch::IntegrationTest)
 
 While request tests in JSON API mode with JWT tokens could look something like
 this:
@@ -115,6 +115,76 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     post "/logout", as: :json, headers: { "Authorization" => headers["Authorization"] }
   end
 end
+```
+
+## Controller tests (ActionController::TestCase)
+
+_Note: Rails now discourages these tests in favor of `ActionDispatch::Integration`
+tests._
+
+In an `ActionController::TestCase` to authenticate a request, the session can be
+manipulated as follows:
+
+```rb
+# test/controllers/articles_controller_test.rb
+class ArticlesControllerTest < ActionController::TestCase
+  test "required authentication" do
+    get :index
+
+    assert_response 302
+    assert_redirected_to "/login"
+    assert_equal "Please login to continue", flash[:alert]
+
+    account = Account.create!(email: "user@example.com", password: "secret123", status: "verified")
+    login(account)
+
+    get :index
+    assert_response 200
+
+    logout
+
+    get :index
+    assert_response 302
+    assert_equal "Please login to continue", flash[:alert]
+  end
+
+  private
+
+  # Manually modify the session into what Rodauth expects.
+  def login(account)
+    session[:account_id] = account.id
+    session[:authenticated_by] = ["password"] # or ["password", "totp"] for MFA
+  end
+
+  def logout
+    session.clear
+  end
+end
+```
+
+If you're using multiple configurations with different session prefixes, you'll need
+to make sure to use those in controller tests as well:
+
+```rb
+class RodauthAdmin < Rodauth::Rails::Auth
+  configure do
+    session_key_prefix "admin_"
+  end
+end
+```
+```rb
+# in a controller test:
+session[:admin_account_id] = account.id
+session[:admin_authenticated_by] = ["password"]
+```
+
+If you want to access the Rodauth instance in controller tests, you can do so
+through the controller instance:
+
+```rb
+# in a controller test:
+@controller.rodauth         #=> #<RodauthMain ...>
+@controller.rodauth(:admin) #=> #<RodauthAdmin ...>
 ```
 
 ## Emails
