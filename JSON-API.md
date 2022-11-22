@@ -79,6 +79,22 @@ When using JSON API mode with `only_json?` set to `true`, only POST endpoints ar
 
 The emails links need to point to a frontend app, which should then make a POST request to the backend using the token from the URL, hitting the Rodauth endpoint. URL options for background emails can be modified through `config.action_mailer.default_url_options`, and those should point to the frontend app.
 
+```rb
+config.action_mailer.default_url_options = { scheme: "https", host: "frontend.example.com" }
+```
+
+If you don't want the frontend routes to use the same URL path as the backend Rodauth endpoints, you can override the `*_email_link` methods with the frontend URL, passing it the token:
+
+```rb
+class RodauthMain < Rodauth::Rails::Auth
+  configure do
+    verify_account_email_link do
+      "https://frontend.example.com/account/verify?token=#{token_param_value(verify_account_key_value)}"
+    end
+  end
+end
+```
+
 If you're implementing account verification, on the frontend you might make a backend request like this:
 
 ```http
