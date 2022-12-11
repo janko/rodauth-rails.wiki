@@ -4,19 +4,9 @@ When using multiple Rodauth configurations, you can differentiate types of accou
 
 By default, different Rodauth configurations will use the same database tables. To differentiate types of accounts in the database, you can create a custom column on the accounts table to store the account type:
 
-```sh
-$ rails generate migration add_type_to_accounts
-```
 ```rb
-# db/migrate/*_add_type_to_accounts.rb
-class CreateAccountTypes < ActiveRecord::Migration
-  def change
-    add_column :accounts, :type, :string, null: false, default: "main"
-  end
-end
-```
-```sh
-$ rails db:migrate
+# in a migration:
+add_column :accounts, :type, :string, null: false, default: "main"
 ```
 
 If you're using Active Record, you'll need to disable single-table inheritance for the account model, since it will try to use the `type` column by default (or you can use a different column name, e.g. `kind`):
@@ -73,33 +63,49 @@ end
 
 ## Dedicated tables
 
-If you want a secondary Rodauth configuration to use its own database tables, you'll need to create them manually, and then specify the name of each table:
+If you want a secondary Rodauth configuration to use its own database tables, you'll need to create them manually:
+
+```rb
+# in a migration:
+create_table :admins do ... end
+create_table :admin_verification_keys do ... end
+# ...
+create_table :admin_active_session_keys do |t|
+  t.references :admin, foreign_key: true # creates "admin_id" column
+  # ...
+end
+# ...
+```
+
+And then tell Rodauth to use the new tables, along with any updated foreign key column names:
 
 ```rb
 class RodauthAdmin < Rodauth::Rails::Auth
   configure do
-    accounts_table :admins # base feature
-    password_hash_table :admin_password_hashes # base feature (if using database authentication functions)
-    verify_account_table :admin_verification_keys # verify_account feature
-    verify_login_change_table :admin_login_change_keys # verify_login_change feature
-    reset_password_table :admin_password_reset_keys # reset_password feature
-    remember_table :admin_remember_keys # remember feature
-    # email_auth_table :admin_email_auth_keys # email_auth feature
-    # otp_keys_table :admin_otp_keys # otp feature
-    # sms_codes_table :admin_sms_codes # sms_codes feature
-    # recovery_codes_table :admin_recovery_codes # recovery_codes feature
-    # webauthn_keys_table :admin_webauthn_keys # webauthn feature
-    # webauthn_user_ids_table :admin_webauthn_user_ids # webauthn feature
-    # account_login_failures_table :admin_login_failures # lockout feature
-    # account_lockouts_table :admin_lockouts # lockout feature
-    # active_sessions_table :admin_active_session_keys # active_sessions feature
-    # account_activity_table :admin_activity_times # account_expiration feature
-    # password_expiration_table :admin_password_change_times # password_expiration feature
-    # single_session_table :admin_session_keys # single_session feature
-    # audit_logging_table :admin_authentication_audit_logs # audit_logging feature
-    # previous_password_hash_table :admin_previous_password_hashes # disallow_password_reuse feature
-    # jwt_refresh_token_table :admin_jwt_refresh_keys # jwt_refresh feature
+    # specify table names
+    accounts_table :admins
+    password_hash_table :admin_password_hashes # if using database authentication functions
+    verify_account_table :admin_verification_keys
+    verify_login_change_table :admin_login_change_keys
+    reset_password_table :admin_password_reset_keys
+    remember_table :admin_remember_keys
+    # email_auth_table :admin_email_auth_keys
+    # otp_keys_table :admin_otp_keys
+    # sms_codes_table :admin_sms_codes
+    # recovery_codes_table :admin_recovery_codes
+    # webauthn_keys_table :admin_webauthn_keys
+    # webauthn_user_ids_table :admin_webauthn_user_ids
+    # account_login_failures_table :admin_login_failures
+    # account_lockouts_table :admin_lockouts
+    # active_sessions_table :admin_active_session_keys
+    # account_activity_table :admin_activity_times
+    # password_expiration_table :admin_password_change_times
+    # single_session_table :admin_session_keys
+    # audit_logging_table :admin_authentication_audit_logs
+    # previous_password_hash_table :admin_previous_password_hashes
+    # jwt_refresh_token_table :admin_jwt_refresh_keys
 
+    # specify different column names
     # active_sessions_account_id_column :admin_id
     # audit_logging_account_id_column :admin_id
     # webauthn_keys_account_id_column :admin_id
