@@ -82,7 +82,6 @@ And then tell Rodauth to use the new tables, along with any updated foreign key 
 ```rb
 class RodauthAdmin < Rodauth::Rails::Auth
   configure do
-    # specify table names
     accounts_table :admins
     password_hash_table :admin_password_hashes # if using database authentication functions
     verify_account_table :admin_verification_keys
@@ -105,7 +104,6 @@ class RodauthAdmin < Rodauth::Rails::Auth
     # previous_password_hash_table :admin_previous_password_hashes
     # jwt_refresh_token_table :admin_jwt_refresh_keys
 
-    # specify different column names
     # active_sessions_account_id_column :admin_id
     # audit_logging_account_id_column :admin_id
     # webauthn_keys_account_id_column :admin_id
