@@ -99,6 +99,12 @@ class RodauthAdmin < Rodauth::Rails::Auth
     # audit_logging_table :admin_authentication_audit_logs # audit_logging feature
     # previous_password_hash_table :admin_previous_password_hashes # disallow_password_reuse feature
     # jwt_refresh_token_table :admin_jwt_refresh_keys # jwt_refresh feature
+
+    # active_sessions_account_id_column :admin_id
+    # audit_logging_account_id_column :admin_id
+    # webauthn_keys_account_id_column :admin_id
+    # previous_password_account_id_column :admin_id
+    # jwt_refresh_token_account_id_column :admin_id
   end
 end
 ```
