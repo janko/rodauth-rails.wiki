@@ -24,7 +24,7 @@ If you're using Active Record, you'll need to disable single-table inheritance f
 ```rb
 # app/models/account.rb
 class Account < ApplicationRecord
-  self.inheritance_column = "_disabled" # free up the "type" column
+  self.inheritance_column = nil # free up the "type" column
   # ...
 end
 ```
