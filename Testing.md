@@ -152,6 +152,7 @@ class ArticlesControllerTest < ActionController::TestCase
 
   # Manually modify the session into what Rodauth expects.
   def login(account)
+    controller.rodauth.account_from_login(account.email) # [Winston Feb2023] I needed this also to get it working.
     session[:account_id] = account.id
     session[:authenticated_by] = ["password"] # or ["password", "totp"] for MFA
   end
