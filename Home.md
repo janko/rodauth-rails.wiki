@@ -6,3 +6,4 @@
 * [[Account Types]]
 * [[Custom Mailer Worker]]
 * [[Autosubmit Forms]]
+* [[Page Titles]]
