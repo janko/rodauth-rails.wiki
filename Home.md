@@ -7,3 +7,4 @@
 * [[Custom Mailer Worker]]
 * [[Autosubmit Forms]]
 * [[Page Titles]]
+* [[Different Layout]]
