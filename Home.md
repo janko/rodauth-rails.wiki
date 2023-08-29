@@ -11,3 +11,4 @@
 * [[Skip Tilt]]
 * [[Custom Methods]]
 * [[Single‐File Configuration]]
+* [[Restoring Rodauth Defaults]]
