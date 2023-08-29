@@ -9,3 +9,4 @@
 * [[Page Titles]]
 * [[Different Layout]]
 * [[Skip Tilt]]
+* [[Custom Methods]]
