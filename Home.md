@@ -10,4 +10,4 @@
 * [[Different Layout]]
 * [[Skip Tilt]]
 * [[Custom Methods]]
-* [[Single File Configuration]]
+* [[Single‐File Configuration]]
