@@ -1,6 +1,7 @@
 * [[JSON API]]
 * [[OmniAuth]]
 * [[Testing]]
+* [[Customizing WebAuthn JavaScript]]
 * [[Localized Routes]]
 * [[Custom Extensions]]
 * [[Account Types]]
