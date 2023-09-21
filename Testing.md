@@ -96,7 +96,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   private
 
   def create_account(email: "user@example.com", password: "secret", verify: false)
-    post "/create-account", as: :json, params: { login: email, password: password, "password-confirm": password }
+    post "/create-account", as: :json, params: { email: email, password: password, "password-confirm": password }
     verify_account if verify
   end
 
@@ -108,7 +108,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   def login(email: "user@example.com", password: "secret")
-    post "/login", as: :json, params: { login: email, password: password }
+    post "/login", as: :json, params: { email: email, password: password }
   end
 
   def logout
