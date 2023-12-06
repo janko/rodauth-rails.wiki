@@ -9,6 +9,7 @@
 * [[Autosubmit Forms]]
 * [[Page Titles]]
 * [[Different Layout]]
+* [[Run Model Validations]]
 * [[Skip Tilt]]
 * [[Custom Methods]]
 * [[Single‐File Configuration]]
