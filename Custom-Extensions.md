@@ -1,6 +1,6 @@
 ## Feature
 
-If you want to develop custom Rodauth extensions as part of your Rails app, it's recommended to put it in `lib/rodauth/<feature_name>.rb`, and require it explicitly in your Rodauth configuration file. For example:
+If you want to develop custom [Rodauth extensions][feature] as part of your Rails app, it's recommended to put it in `lib/rodauth/<feature_name>.rb`, and require it explicitly in your Rodauth configuration file. For example:
 
 ```rb
 # lib/rodauth/ldap.rb
@@ -55,3 +55,5 @@ class RodauthMain < Rodauth::Rails::Auth
   end
 end
 ```
+
+[feature]: https://rodauth.jeremyevans.net/rdoc/files/doc/guides/internals_rdoc.html#label-Feature+Creation+Example
