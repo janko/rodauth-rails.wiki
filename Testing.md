@@ -61,7 +61,7 @@ class AuthenticationTest < ActionDispatch::SystemTestCase
 end
 ```
 
-## Request tests (ActionDispatch::IntegrationTest)
+## Request tests (`ActionDispatch::IntegrationTest`)
 
 While request tests in JSON API mode with JWT tokens could look something like
 this:
@@ -117,7 +117,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
 end
 ```
 
-## Controller tests (ActionController::TestCase)
+## Controller tests (`ActionController::TestCase`)
 
 _Note: Rails now discourages these tests in favor of `ActionDispatch::Integration`
 tests._
