@@ -122,8 +122,7 @@ end
 _Note: Rails now discourages these tests in favor of `ActionDispatch::Integration`
 tests._
 
-In an `ActionController::TestCase` to authenticate a request, the session can be
-manipulated as follows:
+Since these tests don't load the middleware stack, Rodauth routes won't be available here. To authenticate the session, you can call Rodauth methods directly:
 
 ```rb
 # test/controllers/articles_controller_test.rb
@@ -150,42 +149,24 @@ class ArticlesControllerTest < ActionController::TestCase
 
   private
 
-  # Manually modify the session into what Rodauth expects.
+  # Call `rodauth(:admin)` if you want to use a secondary :admin configuration
   def login(account)
-    controller.rodauth.account_from_login(account.email) # [Winston Feb2023] I needed this also to get it working.
-    session[:account_id] = account.id
-    session[:authenticated_by] = ["password"] # or ["password", "totp"] for MFA
+    rodauth.account_from_login(account.email)
+    rodauth.login_session("password")
   end
 
   def logout
-    session.clear
+    rodauth.logout
   end
 end
 ```
 
-If you're using multiple configurations with different session prefixes, you'll need
-to make sure to use those in controller tests as well:
+If you're using RSpec, you'll need to first include the controller test helpers:
 
 ```rb
-class RodauthAdmin < Rodauth::Rails::Auth
-  configure do
-    session_key_prefix "admin_"
-  end
+RSpec.configure do |config|
+  config.include Rodauth::Rails::Test::Controller, type: :controller
 end
-```
-```rb
-# in a controller test:
-session[:admin_account_id] = account.id
-session[:admin_authenticated_by] = ["password"]
-```
-
-If you want to access the Rodauth instance in controller tests, you can do so
-through the controller instance:
-
-```rb
-# in a controller test:
-@controller.rodauth         #=> #<RodauthMain ...>
-@controller.rodauth(:admin) #=> #<RodauthAdmin ...>
 ```
 
 ## Emails
