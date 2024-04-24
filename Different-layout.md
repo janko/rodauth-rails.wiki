@@ -9,7 +9,8 @@ class RodauthController < ApplicationController
 
   def rodauth_layout
     case rodauth.current_route
-    when :login, :create_account, :verify_account, :verify_account_resend, :reset_password, :reset_password_request
+    when :login, :create_account, :verify_account, :verify_account_resend,
+         :reset_password, :reset_password_request
       "authentication"
     else
       "dashboard"
