@@ -3,6 +3,7 @@
 * [[Testing]]
 * [[Customizing WebAuthn JavaScript]]
 * [[Localized Routes]]
+* [[Restricting Subdomain]]
 * [[Custom Extensions]]
 * [[Account Types]]
 * [[Custom Mailer Worker]]
