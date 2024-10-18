@@ -6,7 +6,7 @@
 * [[Restricting Subdomain]]
 * [[Custom Extensions]]
 * [[Account Types]]
-* [[Custom Mailer Worker]]
+* [[Custom Mailer Job]]
 * [[Autosubmit Forms]]
 * [[Page Titles]]
 * [[Different Layout]]
