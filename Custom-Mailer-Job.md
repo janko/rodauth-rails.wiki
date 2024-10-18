@@ -3,9 +3,9 @@ If you're using a background processing library without an Active Job adapter, o
 In this case, instead of overriding `#create_*_email` and `#send_email`, override the `#send_*_email` methods instead, which are required to send the email immediately. For example:
 
 ```rb
-# app/workers/rodauth_mailer_worker.rb
-class RodauthMailerWorker
-  include Sidekiq::Worker
+# app/jobs/rodauth_mailer_job.rb
+class RodauthMailerJob
+  include Sidekiq::Job
 
   def perform(name, *args)
     email = RodauthMailer.public_send(name, *args)
@@ -27,10 +27,10 @@ class RodauthMain < Rodauth::Rails::Auth
 
   private
 
-  # define custom method for enqueuing email delivery using our worker
+  # define custom method for enqueuing email delivery using our job
   def enqueue_email(name, *args)
     db.after_commit do
-      RodauthMailerWorker.perform_async(name, *args)
+      RodauthMailerJob.perform_async(name, *args)
     end
   end
 end
