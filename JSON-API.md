@@ -95,22 +95,6 @@ class RodauthMain < Rodauth::Rails::Auth
 end
 ```
 
-If you're implementing account verification, on the frontend you might make a backend request like this:
-
-```http
-POST /verify-account
-Content-Type: application/json
-
-{ "key": "81_nG-P3iYpWc3Y4-A74J821ssYHctlOhChUCPfsDh96Q4" }
-```
-```http
-200 OK
-Content-Type: application/json
-Authorization: eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50X2lkIjo4MiwiYXV0a...
-
-{ "success": "Your account has been verified" }
-```
-
 ## API documentation
 
 If you'd like to get an overview of the routes available to you and the parameters they accept, you can use the [rodauth-openapi] gem to generate OpenAPI documentation from your Rodauth configuration.
