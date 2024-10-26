@@ -111,6 +111,18 @@ Authorization: eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50X2lkIjo4MiwiYXV0a...
 { "success": "Your account has been verified" }
 ```
 
+## API documentation
+
+If you'd like to get an overview of the routes available to you and the parameters they accept, you can use the [rodauth-openapi] gem to generate OpenAPI documentation from your Rodauth configuration.
+
+```sh
+$ bundle add rodauth-openapi --group development
+$ rails g rodauth:openapi --save api-docs.yml
+```
+
+You can then upload the result into an OpenAPI renderer such as [Swagger Editor](https://editor.swagger.io/) or [Redocly](https://redocly.github.io/redoc/), and see the available routes.
+
 [json]: http://rodauth.jeremyevans.net/rdoc/files/doc/json_rdoc.html
 [jwt]: https://rodauth.jeremyevans.net/rdoc/files/doc/jwt_rdoc.html
 [JWT gem]: https://github.com/jwt/ruby-jwt
+[rodauth-openapi]: https://github.com/janko/rodauth-openapi
