@@ -8,6 +8,7 @@
 
 * [[Account Types]]
 * [[Localized Routes]]
+* [[Long-Lived Active Sessions]]
 * [[Customizing WebAuthn JavaScript]]
 * [[Restricting Subdomain]]
 * [[Custom Mailer Job]]
