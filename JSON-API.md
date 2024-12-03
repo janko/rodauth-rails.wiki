@@ -72,10 +72,10 @@ end
 The [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) will only include cookies on same-origin requests by default. If your frontend lives on a different (sub)domain, you need to set `credentials: "include"`:
 
 ```js
-fetch('https://api.example.com/submit-data', {
-  method: 'POST',
-  credentials: 'include', // include cookies on cross-origin requests
-  headers: { 'Content-Type': 'application/json' },
+fetch("https://api.example.com/submit-data", {
+  method: "POST",
+  credentials: "include", // include cookies on cross-origin requests
+  headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ /* ... */ })
 })
 ```
