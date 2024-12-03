@@ -69,7 +69,7 @@ end
 
 ### JavaScript
 
-The [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) will only include cookies on same-origin requests by default. If your frontend lives on a different origin, you need to set `credentials: "include"`:
+The [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) will only include cookies on same-origin requests by default. If your frontend lives on a different sub(domain), you need to set `credentials: "include"`:
 
 ```js
 fetch('https://api.example.com/submit-data', {
