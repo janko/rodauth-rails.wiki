@@ -20,20 +20,56 @@ Rails in API-only mode, make sure to enable session store in Rails configuration
 
 ```rb
 # config/application.rb
-module MyApp
+module YourApp
   class Application < Rails::Application
-    # ...
     config.session_store :cookie_store, key: '_your_app_api_session'
     config.middleware.use ActionDispatch::Cookies
     config.middleware.use config.session_store, config.session_options
-    # ...
+  end
+end
+```
+
+### CSRF protection
+
+Rodauth disables CSRF protection for JSON requests, because they require `Content-Type: application/json` request header, so CSRF attacks should be impossible, as long as you allow cross-site credentials only from origins you own (see CORS section below).
+
+You can do the same for your other JSON routes:
+
+```rb
+class ApplicationController < ActionController::Base
+  skip_before_action :verify_authenticity_token, if: -> { request.format.json? }
+end
+```
+
+### CORS
+
+If the frontend lives on a different origin from the JSON API it consumes, you will need to configure CORS to allow cross-site cookies.
+
+One way to do is using the [rack-cors](https://github.com/cyu/rack-cors) gem. First, add the gem to your project:
+
+```sh
+$ bundle add rack-cors
+```
+
+Then configure it to allow requests from your frontend to include cookies:
+
+```rb
+# config/application.rb
+module YourApp
+  class Application < Rails::Application
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins 'frontend.example.com'
+        resource '*', headers: :any, methods: :any, credentials: true
+      end
+    end
   end
 end
 ```
 
 ## JWT (token-based)
 
-If you rather want stateless token-based authentication via the `Authorization` header,
+If you would prefer token-based authentication via the `Authorization` header,
 enable the [`jwt`][jwt] feature (which builds on top of the `json` feature) and add the
 [JWT gem] to the Gemfile:
 
