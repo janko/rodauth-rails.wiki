@@ -14,15 +14,16 @@ One often sees authentication dependent root paths as such:
   end
 ```
 
-This, does not work with Rodauth-rails. One can use:
+This, does not work with Rodauth-rails. 
+
+The following is not pretty but:
 
 ```
-  if Rodauth::Rails.rodauth.logged_in?
-    root to: "pages#home", as: :authenticated_root
-  else
-    root to: "pages#welcome", as: :unauthenticated_root
+  constraints -> (r) { !r.env["rodauth"].authenticated? } do
+    root 'pages#welcome'
+  end
+
+  constraints -> (r) { r.env["rodauth"].authenticated? } do
+    root to: 'pages#home', as: :authenticated_root
   end
 ```
-but this is an "internal request" so one must enable such"
-
-In rodauth_main.rb in the `configure do` section add `:internal_request`
