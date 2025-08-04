@@ -26,16 +26,19 @@ The following is not pretty but:
   end
 ```
 
+# ActiveRecord
+The first rule of Rodauth-Rails is Rodauth uses Sequel and does NOT use ActiveRecord so it will not ever do anything with an object especially an ActiveRecord object.
+
 ## ActiveRecord Callbacks
 
-Because Rodauth uses Sequel to interact with the database ActiveRecord callbacks are never called.
-Look in 'app/misc/rodauth_main.rb' for 'after_create_account'.
-Even if you are using User as your model, the access you have is to 'account_id' which will allow for User.find(account_id).  Your callbacks cannot be private but you will be able to call them here.
+First rule tells us Rodauth uses Sequel to interact with the database so ActiveRecord callbacks are never called.
+Look in 'app/misc/rodauth_main.rb' for 'after_create_account'. This is where you can put anything you would normally put in an after_create callback.
+Even if you are using User as your model, the access you have is to 'account_id' which will allow for User.find(account_id). Your callbacks cannot be private to be able to call them here.
 
 ```
     after_create_account do
       # puts "**************  Rodauth after_create_account USER #{account_id}   *****************"
-      u = User.find account[:id]
+      u = User.find account_id
       u.callback_1
       u.callback_2
     end
