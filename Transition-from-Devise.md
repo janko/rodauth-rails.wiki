@@ -1,4 +1,3 @@
-#Transitioning from Devise to Rodauth-rails.
 
 ## in routes.rb
 
