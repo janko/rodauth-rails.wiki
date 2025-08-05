@@ -44,3 +44,16 @@ Even if you are using User as your model, the access you have is to 'account_id'
     end
 ```
 
+
+## Testing
+
+These will create and verify an account
+```
+RodauthApp.rodauth.create_account( login: "my@asdf.com", password: "password1234!" )
+RodauthApp.rodauth.verify_account( account_login: "my@asdf.com" )
+```
+
+This will not provide any object for you to use. For that
+```
+user = User.last
+```
