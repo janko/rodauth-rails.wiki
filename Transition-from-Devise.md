@@ -57,3 +57,9 @@ This will not provide any object for you to use. For that
 ```
 user = User.last
 ```
+
+# Documentation
+
+`RodauthApp.rodauth` gets you to Rodauth in general and to 'internal requests' in particular. Internal Requests are documented [here](https://rodauth.jeremyevans.net/rdoc/files/doc/internal_request_rdoc.html). Above you see calls to 'create_account' and 'verify_account'. They are both documented there.
+
+
