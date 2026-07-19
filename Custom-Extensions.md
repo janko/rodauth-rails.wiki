@@ -4,15 +4,13 @@ If you want to develop custom [Rodauth extensions][feature] as part of your Rail
 
 ```rb
 # lib/rodauth/ldap.rb
-module Rodauth
-  Feature.define(:ldap, :Ldap) do
-    def require_bcrypt?
-      false
-    end
+Rodauth::Feature.define(:ldap, :Ldap) do
+  def require_bcrypt?
+    false
+  end
 
-    def password_match?(password)
-      SimpleLdapAuthenticator.valid?(account[:email], password)
-    end
+  def password_match?(password)
+    SimpleLdapAuthenticator.valid?(account[:email], password)
   end
 end
 ```
