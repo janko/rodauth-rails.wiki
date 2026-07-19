@@ -4,6 +4,8 @@ If you want to develop custom [Rodauth extensions][feature] as part of your Rail
 
 ```rb
 # lib/rodauth/ldap.rb
+require "rodauth"
+
 Rodauth::Feature.define(:ldap, :Ldap) do
   def require_bcrypt?
     false
