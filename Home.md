@@ -16,7 +16,6 @@
 * [[Run Model Validations]]
 * [[Different Layout]]
 * [[Page Titles]]
-* [[Inertia Integration]]
 
 ## Advanced
 
@@ -25,3 +24,7 @@
 * [[Custom Methods]]
 * [[Single‐File Configuration]]
 * [[Restoring Rodauth Defaults]]
+
+## Integrations
+
+* [[Inertia Integration]]
