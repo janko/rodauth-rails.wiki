@@ -7,7 +7,7 @@ Let's assume we have a Rails app with [inertia-rails] using React set up and rod
 config.middleware.move_after InertiaRails::Middleware, Rodauth::Rails::Middleware
 ```
 
-Now you can render Inertia components from your Rodauth configuration:
+Now you can render Inertia components instead of HTML templates:
 
 ```rb
 class RodauthMain < Rodauth::Rails::Auth
