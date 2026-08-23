@@ -12,19 +12,12 @@ Now you can render Inertia components from your Rodauth configuration:
 ```rb
 class RodauthMain < Rodauth::Rails::Auth
   configure do
-    login_view do
-      inertia_component "login",
-        skip_password_field: skip_password_field_on_login?,
-        login: param(login_param),
-        footer_links: login_form_footer_links.map { |_, href, text| { href:, text: } }
-    end
+    login_view { inertia_component("login", login: param(login_param)) }
   end
 
   private
 
-  # Rodauth's templates read field errors back one at a time via `field_error`;
-  # Inertia pages instead receive them all as an `errors` prop, the shape
-  # Inertia's own success/error tracking expects.
+  # Return form validation errors in format Inertia expects.
   def inertia_component(component, props = {})
     rails_render inertia: "rodauth/#{component}", props: { errors: @field_errors || {}, **props }
   end
@@ -36,7 +29,7 @@ An example login React component can look like this:
 ```jsx
 import { Form, Link } from '@inertiajs/react'
 
-export default function Login({ skip_password_field, login, footer_links = [] }) {
+export default function Login({ login }) {
   return (
     <div className="max-w-sm mx-auto space-y-4">
       <h1 className="text-xl font-semibold">Login</h1>
@@ -54,18 +47,16 @@ export default function Login({ skip_password_field, login, footer_links = [] })
               />
               {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
             </div>
-            {!skip_password_field && (
-              <div>
-                <label className="block text-sm font-semibold">Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  className="mt-2 text-sm w-full px-3 py-2 border rounded-md border-gray-300"
-                  autoComplete="current-password"
-                />
-                {errors.password && <p className="mt-1 text-xs text-red-600">{errors.password}</p>}
-              </div>
-            )}
+            <div>
+              <label className="block text-sm font-semibold">Password</label>
+              <input
+                type="password"
+                name="password"
+                className="mt-2 text-sm w-full px-3 py-2 border rounded-md border-gray-300"
+                autoComplete="current-password"
+              />
+              {errors.password && <p className="mt-1 text-xs text-red-600">{errors.password}</p>}
+            </div>
             <button
               type="submit"
               disabled={processing}
@@ -76,18 +67,6 @@ export default function Login({ skip_password_field, login, footer_links = [] })
           </>
         )}
       </Form>
-      {footer_links.length > 0 && (
-        <>
-          <h2 className="text-sm font-semibold">Other Options</h2>
-          <ul className="text-sm space-y-1">
-            {footer_links.map(({ href, text }) => (
-              <li key={href}>
-                <Link href={href} className="text-blue-600 hover:underline">{text}</Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </div>
   )
 }
