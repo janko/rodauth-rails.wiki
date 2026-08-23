@@ -16,6 +16,7 @@
 * [[Run Model Validations]]
 * [[Different Layout]]
 * [[Page Titles]]
+* [[Inertia Integration]]
 
 ## Advanced
 
