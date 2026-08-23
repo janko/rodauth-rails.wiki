@@ -95,5 +95,18 @@ export default function Login({ skip_password_field, login, footer_links = [] })
 
 See [rodauth-demo-inertia] for full Rails example with components for features enabled by default.
 
+## JSON
+
+If you want to serve [JSON API](https://rodauth.jeremyevans.net/rdoc/files/doc/json_rdoc.html) alongside Inertia components, add this to your Rodauth configuration to differentiate JSON from Inertia requests:
+
+```rb
+class RodauthMain < Rodauth::Rails::Auth
+  configure do
+    # ...
+    json_request? { super() && !rails_request.inertia? }
+  end
+end
+```
+
 [inertia-rails]: https://github.com/inertiajs/inertia-rails
 [rodauth-demo-inertia]: https://github.com/janko/rodauth-demo-inertia
