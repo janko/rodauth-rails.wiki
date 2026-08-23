@@ -27,4 +27,4 @@
 
 ## Integrations
 
-* [[Inertia Integration]]
+* [[Inertia]]
